@@ -30,6 +30,8 @@
 #include "dispatcher.h"
 #include "dynamic_token_info.h"
 
+#include "rlib.h"
+
 global_ctx_t G_context;
 
 const internal_storage_t N_storage_real;
@@ -59,12 +61,15 @@ void app_main() {
 
     init_dynamic_token_storage();
 
+    uint64_t ret = crab_mult(crab_add(4, 3), 2);
+    PRINTF("crab result = %u\n", (uint32_t) ret);
+
     // Initialize the NVM data if required
     if (N_storage.initialized != 0x01) {
         internal_storage_t storage;
         storage.dummy1_allowed = 0x00;
         storage.dummy2_allowed = 0x00;
-        storage.initialized = 0x01;
+        storage.initialized = ret != 0;
         nvm_write((void *) &N_storage, &storage, sizeof(internal_storage_t));
     }
 
