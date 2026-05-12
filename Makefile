@@ -149,4 +149,18 @@ ENABLE_PKI_LIBRARY = 1
 #DISABLE_DEBUG_LEDGER_ASSERT = 1
 #DISABLE_DEBUG_THROW = 1
 
+# Rust handling
+ifeq ($(TARGET_NAME),TARGET_NANOX)
+    CRAB_TARGET = thumbv7m-none-eabi
+else # NANOSP / APEX_P / FLEX / STAX
+    CRAB_TARGET = thumbv8m.main-none-eabi
+endif
+ifeq ($(DEBUG),0)
+    CRAB_RELEASE_FLAG = --release
+    CRAB_BUILD_DIR = release
+else
+    CRAB_RELEASE_FLAG =
+    CRAB_BUILD_DIR = debug
+endif
+
 include $(BOLOS_SDK)/Makefile.standard_app
