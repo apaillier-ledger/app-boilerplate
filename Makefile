@@ -163,4 +163,10 @@ else
     CRAB_BUILD_DIR = debug
 endif
 
+RLIB = $(TARGET_BUILD_DIR)/$(CRAB_TARGET)/$(CRAB_BUILD_DIR)/librlib.a
+$(RLIB):
+	cargo build $(CRAB_RELEASE_FLAG) --manifest-path src/rlib/Cargo.toml --target-dir $(TARGET_BUILD_DIR) --target $(CRAB_TARGET)
+APP_CUSTOM_LINK_DEPENDENCIES += $(RLIB)
+LDFLAGS += $(RLIB)
+
 include $(BOLOS_SDK)/Makefile.standard_app
