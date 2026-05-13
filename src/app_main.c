@@ -64,6 +64,23 @@ void app_main() {
     uint64_t ret = crab_mult(crab_add(4, 3), 2);
     PRINTF("crab result = %u\n", (uint32_t) ret);
 
+    // postcard encoding of: amount=1000000, fee=21000, nonce=42, to=0xdAC17F958D2ee523a2206206994597C13D831ec7
+    // Generated with: postcard::to_vec::<TxSummary>(&tx) on the host
+    const uint8_t tx_blob[] = {
+        0xc0, 0x84, 0x3d,        // amount = 1000000 (varint)
+        0x88, 0xa4, 0x01,        // fee    = 21000   (varint)
+        0x2a,                    // nonce  = 42      (varint)
+        0xda, 0xc1, 0x7f, 0x95, 0x8d, 0x2e, 0xe5, 0x23, 0xa2, 0x20,
+        0x62, 0x06, 0x99, 0x45, 0x97, 0xc1, 0x3d, 0x83, 0x1e, 0xc7
+    };
+    tx_summary_t g_tx_summary;
+    if (crab_decode_tx(tx_blob, sizeof(tx_blob), &g_tx_summary)) {
+        PRINTF("tx: amount=%u, fee=%u, nonce=%u\n",
+               (uint32_t) g_tx_summary.amount,
+               (uint32_t) g_tx_summary.fee,
+               g_tx_summary.nonce);
+    }
+
     // Initialize the NVM data if required
     if (N_storage.initialized != 0x01) {
         internal_storage_t storage;
